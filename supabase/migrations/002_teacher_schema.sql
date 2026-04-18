@@ -9,11 +9,12 @@ CREATE TABLE IF NOT EXISTS public.classes (
 
 ALTER TABLE public.classes ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "classes_teacher_all" ON public.classes;
 CREATE POLICY "classes_teacher_all"
   ON public.classes FOR ALL
   USING (auth.uid() = teacher_id);
 
--- Students can view classes they belong to (via class_students join)
+DROP POLICY IF EXISTS "classes_student_select" ON public.classes;
 CREATE POLICY "classes_student_select"
   ON public.classes FOR SELECT
   USING (
@@ -32,6 +33,7 @@ CREATE TABLE IF NOT EXISTS public.class_students (
 
 ALTER TABLE public.class_students ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "class_students_teacher_all" ON public.class_students;
 CREATE POLICY "class_students_teacher_all"
   ON public.class_students FOR ALL
   USING (
@@ -41,6 +43,7 @@ CREATE POLICY "class_students_teacher_all"
     )
   );
 
+DROP POLICY IF EXISTS "class_students_student_select" ON public.class_students;
 CREATE POLICY "class_students_student_select"
   ON public.class_students FOR SELECT
   USING (auth.uid() = student_id);
@@ -54,10 +57,12 @@ CREATE TABLE IF NOT EXISTS public.parent_children (
 
 ALTER TABLE public.parent_children ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "parent_children_parent_all" ON public.parent_children;
 CREATE POLICY "parent_children_parent_all"
   ON public.parent_children FOR ALL
   USING (auth.uid() = parent_id);
 
+DROP POLICY IF EXISTS "parent_children_student_select" ON public.parent_children;
 CREATE POLICY "parent_children_student_select"
   ON public.parent_children FOR SELECT
   USING (auth.uid() = student_id);
@@ -73,10 +78,12 @@ CREATE TABLE IF NOT EXISTS public.word_lists (
 
 ALTER TABLE public.word_lists ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "word_lists_teacher_all" ON public.word_lists;
 CREATE POLICY "word_lists_teacher_all"
   ON public.word_lists FOR ALL
   USING (auth.uid() = teacher_id);
 
+DROP POLICY IF EXISTS "word_lists_student_parent_select" ON public.word_lists;
 CREATE POLICY "word_lists_student_parent_select"
   ON public.word_lists FOR SELECT
   USING (auth.role() IN ('authenticated'));
@@ -93,6 +100,7 @@ CREATE TABLE IF NOT EXISTS public.words (
 
 ALTER TABLE public.words ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "words_teacher_all" ON public.words;
 CREATE POLICY "words_teacher_all"
   ON public.words FOR ALL
   USING (
@@ -102,6 +110,7 @@ CREATE POLICY "words_teacher_all"
     )
   );
 
+DROP POLICY IF EXISTS "words_authenticated_select" ON public.words;
 CREATE POLICY "words_authenticated_select"
   ON public.words FOR SELECT
   USING (auth.role() = 'authenticated');
@@ -120,6 +129,7 @@ CREATE TABLE IF NOT EXISTS public.assignments (
 
 ALTER TABLE public.assignments ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "assignments_teacher_all" ON public.assignments;
 CREATE POLICY "assignments_teacher_all"
   ON public.assignments FOR ALL
   USING (
@@ -129,6 +139,7 @@ CREATE POLICY "assignments_teacher_all"
     )
   );
 
+DROP POLICY IF EXISTS "assignments_student_select" ON public.assignments;
 CREATE POLICY "assignments_student_select"
   ON public.assignments FOR SELECT
   USING (
@@ -150,10 +161,12 @@ CREATE TABLE IF NOT EXISTS public.sessions (
 
 ALTER TABLE public.sessions ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "sessions_student_all" ON public.sessions;
 CREATE POLICY "sessions_student_all"
   ON public.sessions FOR ALL
   USING (auth.uid() = student_id);
 
+DROP POLICY IF EXISTS "sessions_teacher_select" ON public.sessions;
 CREATE POLICY "sessions_teacher_select"
   ON public.sessions FOR SELECT
   USING (
@@ -164,6 +177,7 @@ CREATE POLICY "sessions_teacher_select"
     )
   );
 
+DROP POLICY IF EXISTS "sessions_parent_select" ON public.sessions;
 CREATE POLICY "sessions_parent_select"
   ON public.sessions FOR SELECT
   USING (
@@ -186,6 +200,7 @@ CREATE TABLE IF NOT EXISTS public.session_responses (
 
 ALTER TABLE public.session_responses ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "session_responses_student_all" ON public.session_responses;
 CREATE POLICY "session_responses_student_all"
   ON public.session_responses FOR ALL
   USING (
@@ -195,6 +210,7 @@ CREATE POLICY "session_responses_student_all"
     )
   );
 
+DROP POLICY IF EXISTS "session_responses_teacher_select" ON public.session_responses;
 CREATE POLICY "session_responses_teacher_select"
   ON public.session_responses FOR SELECT
   USING (
@@ -206,6 +222,7 @@ CREATE POLICY "session_responses_teacher_select"
     )
   );
 
+DROP POLICY IF EXISTS "session_responses_parent_select" ON public.session_responses;
 CREATE POLICY "session_responses_parent_select"
   ON public.session_responses FOR SELECT
   USING (
