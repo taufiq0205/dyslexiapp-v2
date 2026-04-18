@@ -21,6 +21,7 @@ dependencies:
   cached_network_image: ^3.4.1
   http: ^1.2.2
   shared_preferences: ^2.3.3
+  flutter_dotenv: ^6.0.0
 
 dev_dependencies:
   flutter_test:
@@ -32,6 +33,7 @@ flutter:
 
   assets:
     - assets/fonts/
+    - .env
 
   fonts:
     - family: OpenDyslexic

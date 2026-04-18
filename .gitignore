@@ -48,3 +48,7 @@ app.*.map.json
 # Claude and OMC
 /.claude
 /.omc
+
+# Environment variables
+.env
+.env.*
